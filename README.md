@@ -98,3 +98,6 @@ tests/   api.test.js (node:test) · e2e.mjs (Playwright browser QA)
 1. Repo > Settings > Secrets and variables > Codespaces: add secret `ADMIN_PASSWORD` (your own choice; never commit it).
 2. Code > Codespaces > Create codespace on main. The server starts automatically (production mode refuses to start without `ADMIN_PASSWORD`).
 3. Ports tab > port 3000 > Port Visibility > Public, then share the forwarded URL. It works only while the Codespace is running (stops when idle).
+
+## Static demo on GitHub Pages (permanent public link, demo only)
+`node static-demo/build.mjs` builds `_site/`, a browser-only copy of the UI: the API is mocked in `localStorage` with the seeded demo data. Admin login and the layout editor work, but **state is per browser, nothing is shared, and there is no live update between devices**. It is not the real server. The workflow `.github/workflows/pages.yml` publishes it once Pages is enabled (Settings > Pages > Source: GitHub Actions).
