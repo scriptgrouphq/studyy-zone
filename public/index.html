@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Zone — Aleppo</title>
+  <meta name="description" content="Live seat availability at Study Zone – Aleppo (Hope Center).">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="page-member">
+  <a class="skip" href="#room" data-i18n="roomMap">Room map</a>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/logo.png" alt="Study Zone" width="48" height="48">
+      <span class="brand-text"><b class="brand-name">Study Zone</b><span class="brand-branch" id="branch" data-i18n="branch">Aleppo</span></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Rooms"></nav>
+    <div class="actions" id="actions">
+      <a class="btn btn-ghost" href="/admin" data-i18n="admin">Admin</a>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="demo-banner stale-banner" id="stale-server" role="alert" hidden></div>
+    <div class="demo-banner" id="demo" hidden></div>
+    <div class="state-msg" id="boot" role="status"><span class="spinner" aria-hidden="true"></span><span data-i18n="loading">Loading availability…</span></div>
+
+    <div id="content" hidden>
+      <section class="overview enter-item" aria-labelledby="h-title">
+        <div>
+          <h1 id="h-title" class="display" data-i18n="heroTitle"></h1>
+          <p class="sub" data-i18n="heroSub"></p>
+        </div>
+        <dl class="meta">
+          <div><dt data-i18n="availability">Availability</dt><dd><span class="chip" id="level"></span></dd></div>
+          <div><dt data-i18n="lastUpdated">Last updated</dt><dd id="updated" class="num-text"></dd></div>
+          <div><dt>&nbsp;</dt><dd><span class="sync" id="sync" role="status" aria-live="polite"></span></dd></div>
+        </dl>
+      </section>
+
+      <section class="summary enter-item" id="summary" aria-label="Summary"></section>
+
+      <section class="room enter-item" id="room" aria-labelledby="room-name" tabindex="-1">
+        <div class="room-head">
+          <div>
+            <h2 id="room-name" class="section-title"></h2>
+            <p id="room-desc" class="sub"></p>
+          </div>
+          <dl class="room-stats" id="room-stats"></dl>
+        </div>
+        <div id="map" class="map"></div>
+        <div class="room-foot" id="room-foot"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><span data-i18n="footer1"></span><span data-i18n="footer2"></span></footer>
+  <script type="module" src="/js/member.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Study Zone — Admin</title>
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="page-admin">
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/logo.png" alt="Study Zone" width="48" height="48">
+      <span class="brand-text"><b class="brand-name">Study Zone</b><span class="brand-branch"><span data-i18n="branch">Aleppo</span> · <span class="admin-tag" data-i18n="adminTag">Administrator</span></span></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Rooms" hidden></nav>
+    <div class="actions" id="actions"></div>
+  </header>
+  <main id="app">
+    <div class="demo-banner stale-banner" id="stale-server" role="alert" hidden></div>
+    <div class="demo-banner" id="demo" hidden></div>
+    <div class="state-msg" id="boot" role="status"><span class="spinner" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></div>
+    <section class="login" id="login" hidden aria-labelledby="login-title">
+      <h1 id="login-title" class="section-title" data-i18n="loginTitle"></h1>
+      <form id="login-form" autocomplete="on">
+        <label><span data-i18n="username"></span><input name="username" autocomplete="username" required></label>
+        <label><span data-i18n="password"></span><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" data-i18n="signIn"></button>
+      </form>
+      <p class="sub small" data-i18n="loginDemoNote"></p>
+    </section>
+    <div id="content" hidden>
+      <section class="summary" id="summary"></section>
+      <section class="room" id="room" aria-labelledby="room-name">
+        <div class="room-head">
+          <div><h2 id="room-name" class="section-title"></h2><p class="sub" id="room-desc"></p></div>
+          <div class="toolbar" id="toolbar"></div>
+        </div>
+        <div id="map" class="map"></div>
+        <div class="room-foot" id="room-foot"></div>
+      </section>
+      <p class="meta-line"><span data-i18n="lastUpdated"></span>: <span id="updated" class="num-text"></span> · <span class="sync" id="sync" role="status" aria-live="polite"></span></p>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <footer class="footer"><span data-i18n="footer1"></span><span data-i18n="footer2"></span></footer>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
