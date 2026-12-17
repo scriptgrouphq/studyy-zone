@@ -1,0 +1,8 @@
+{
+  "name": "study-zone",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "containerEnv": { "NODE_ENV": "production", "HOST": "0.0.0.0", "PORT": "3000", "COOKIE_SECURE": "1" },
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Study Zone", "onAutoForward": "notify" } },
+  "postStartCommand": "nohup npm start > /tmp/study-zone.log 2>&1 &"
+}

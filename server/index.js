@@ -189,6 +189,10 @@ export function createApp(opts = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 3000);
   const host = process.env.HOST || '127.0.0.1';
+  if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) {
+    console.error('Refusing to start: NODE_ENV=production requires ADMIN_PASSWORD (the demo password is public).');
+    process.exit(1);
+  }
   const app = createApp();
   app.server.on('error', (err) => {
     if (err.code === 'EADDRINUSE') {

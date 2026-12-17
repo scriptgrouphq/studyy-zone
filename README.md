@@ -93,3 +93,8 @@ tests/   api.test.js (node:test) · e2e.mjs (Playwright browser QA)
 - **Fonts** (from the supplied package, SIL OFL licences kept in `public/fonts/licenses/`): Alexandria (Arabic UI), Lalezar (Arabic display headings only), Space Grotesk (English UI + all numerals). Lexend, Firjar and Bungee were in the package but are **not used** and were not copied.
 - **Logo:** `public/assets/logo.png` is cropped to the circle from a **screenshot with a blurred background** (the source of truth). It works at nav size but **a cleaner original or a vector (SVG) is needed** for final delivery.
 - **Colours:** the brief's values (`#06485A` teal, `#F2A01B` amber) are used as design tokens in `public/css/app.css`. Sampled from the logo image, the amber is close (≈ `#F0A040`), but the logo's dark colour is a **navy ≈ `#1C3C56`**, noticeably bluer than `#06485A`. Not changed without approval; to align with the logo change `--teal` (one line).
+
+## Temporary public trial on GitHub Codespaces
+1. Repo > Settings > Secrets and variables > Codespaces: add secret `ADMIN_PASSWORD` (your own choice; never commit it).
+2. Code > Codespaces > Create codespace on main. The server starts automatically (production mode refuses to start without `ADMIN_PASSWORD`).
+3. Ports tab > port 3000 > Port Visibility > Public, then share the forwarded URL. It works only while the Codespace is running (stops when idle).
