@@ -1,0 +1,21 @@
+# Render Blueprint: free web service (no persistent disk on the Free plan).
+# Data is EPHEMERAL: it resets to the demo seed after every spin-down, restart or redeploy.
+services:
+  - type: web
+    name: study-zone
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: npm start
+    healthCheckPath: /api/state
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: ADMIN_PASSWORD
+        sync: false   # you enter it in the Render dashboard; never commit it

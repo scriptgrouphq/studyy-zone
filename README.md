@@ -101,3 +101,6 @@ tests/   api.test.js (node:test) · e2e.mjs (Playwright browser QA)
 
 ## Static demo on GitHub Pages (permanent public link, demo only)
 `node static-demo/build.mjs` builds `_site/`, a browser-only copy of the UI: the API is mocked in `localStorage` with the seeded demo data. Admin login and the layout editor work, but **state is per browser, nothing is shared, and there is no live update between devices**. It is not the real server. The workflow `.github/workflows/pages.yml` publishes it once Pages is enabled (Settings > Pages > Source: GitHub Actions).
+
+## Free hosting on Render (prototype)
+Use the `render.yaml` Blueprint (New > Blueprint > pick this repo), enter `ADMIN_PASSWORD` when prompted. Limits of Render's Free plan: the service sleeps after 15 minutes without traffic (about a minute to wake), and there is no persistent disk, so all changes made in the admin reset to the demo data after a sleep, restart or redeploy. Real shared data needs a paid disk or another host.
